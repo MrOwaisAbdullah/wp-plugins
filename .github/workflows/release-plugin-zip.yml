@@ -1,0 +1,69 @@
+name: Release plugin zip
+
+# Tag convention: <plugin-slug>-v<version>, e.g. speedline-tracking-v0.1.0
+# Pushing a matching tag builds that one plugin's clean zip (via
+# scripts/build-plugin-zip.py — same script used for local builds, so CI
+# and local output are identical) and attaches it to a GitHub Release.
+#
+# Adding a second (or third...) plugin to this repo needs no changes here —
+# the slug is parsed from whichever tag was pushed, not hardcoded.
+on:
+  push:
+    tags:
+      - '*-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Parse plugin slug and version from the tag
+        id: parse
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          SLUG="${TAG%-v*}"
+          VERSION="${TAG##*-v}"
+
+          if [ -z "$SLUG" ] || [ -z "$VERSION" ] || [ "$SLUG" = "$TAG" ]; then
+            echo "::error::Tag '$TAG' doesn't match the <plugin-slug>-v<version> convention (e.g. speedline-tracking-v0.1.0)."
+            exit 1
+          fi
+          if [ ! -d "plugins/$SLUG" ]; then
+            echo "::error::No plugins/$SLUG directory — check the tag's plugin slug."
+            exit 1
+          fi
+
+          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Build the zip
+        id: build
+        run: |
+          OUTPUT_PATH="$(python3 scripts/build-plugin-zip.py "${{ steps.parse.outputs.slug }}")"
+          echo "zip_path=$OUTPUT_PATH" >> "$GITHUB_OUTPUT"
+
+      - name: Verify the tag's version matches the plugin's own Version header
+        run: |
+          # Catches the "tagged the wrong version" mistake before it ships —
+          # the zip's own filename is derived from the plugin file's Version
+          # header (see build-plugin-zip.py), independent of the tag, so a
+          # mismatch here means the tag lied about what it's releasing.
+          ACTUAL="${{ steps.build.outputs.zip_path }}"
+          if [ "$(basename "$ACTUAL")" != "${{ steps.parse.outputs.slug }}-${{ steps.parse.outputs.version }}.zip" ]; then
+            echo "::error::Tag says version ${{ steps.parse.outputs.version }}, but the plugin file's own Version header produced $(basename "$ACTUAL"). Fix the tag or the Version header and re-tag."
+            exit 1
+          fi
+
+      - name: Create the release
+        run: |
+          gh release create "${{ steps.parse.outputs.tag }}" \
+            "${{ steps.build.outputs.zip_path }}" \
+            --title "${{ steps.parse.outputs.slug }} ${{ steps.parse.outputs.version }}" \
+            --notes "Install: download the attached zip, then in wp-admin go to Plugins → Add New → Upload Plugin."
+        env:
+          GH_TOKEN: ${{ github.token }}

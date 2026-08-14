@@ -1,0 +1,31 @@
+/* SpeedLine Tracking — shared admin styling, replacing what were previously
+   one-off inline style="" attributes scattered across the Shipments,
+   Settings, and Help pages. Enqueued on all three (see
+   maybe_enqueue_admin_assets() in class-admin.php) since none of these
+   rules are page-specific. */
+
+.sl-admin-summary-table {
+	max-width: 600px;
+	margin-bottom: 1.5em;
+}
+
+.sl-admin-inline-form {
+	display: inline-block;
+	margin-bottom: 1.5em;
+}
+
+.sl-admin-inline-form--spaced {
+	margin-left: 0.5em;
+}
+
+.sl-admin-help-img {
+	max-width: 100%;
+	height: auto;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+
+.sl-admin-help-table {
+	max-width: 700px;
+	margin-bottom: 1em;
+}

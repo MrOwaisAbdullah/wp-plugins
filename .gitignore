@@ -1,0 +1,12 @@
+local-sites/
+*.log
+node_modules/
+.env
+dist/
+
+# Claude Code dev tooling — internal instructions/skills, not part of the
+# public plugin repo. CLAUDE.md also carries local-only wp-admin test
+# credentials that have no reason to be public even though the site itself
+# isn't reachable outside this machine.
+.claude/
+CLAUDE.md

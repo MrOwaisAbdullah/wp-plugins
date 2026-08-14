@@ -1,0 +1,42 @@
+/* SpeedLine Tracking — admin Shipments page: search + sort styling */
+
+#sl-shipments-table th {
+	/* "Tracking No." (and any other header) wrapping onto a second line
+	   reads as broken/cramped — these headers are short enough that a
+	   normal-width admin table column never needs to wrap them. */
+	white-space: nowrap;
+}
+
+#sl-shipments-table th[data-sort-key] {
+	cursor: pointer;
+	user-select: none;
+	position: relative;
+	padding-right: 1.25em;
+}
+
+#sl-shipments-table th[data-sort-key]:hover {
+	background: #f0f0f1;
+}
+
+#sl-shipments-table th[data-sort-key]:focus-visible {
+	outline: 2px solid #2271b1; /* wp-admin's own default focus-ring blue */
+	outline-offset: -2px;
+}
+
+#sl-shipments-table th[data-sort-key]::after {
+	content: "\2195"; /* ↕ — neutral, not-yet-sorted indicator */
+	position: absolute;
+	right: 0.5em;
+	opacity: 0.4;
+	font-size: 0.85em;
+}
+
+#sl-shipments-table th[data-sort-active="asc"]::after {
+	content: "\2191"; /* ↑ */
+	opacity: 1;
+}
+
+#sl-shipments-table th[data-sort-active="desc"]::after {
+	content: "\2193"; /* ↓ */
+	opacity: 1;
+}
