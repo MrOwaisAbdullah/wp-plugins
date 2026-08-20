@@ -15,7 +15,7 @@
  *
  *   1. setupProtectedRanges()       — locks the header row; adds a
  *                                      warning-only protection on the
- *                                      tracking_no column (see the notes
+ *                                      china_tracking column (see the notes
  *                                      on that function for why it's
  *                                      warning-only, not a hard lock).
  *   2. setupStatusDropdown()        — adds the pending/china/pakistan
@@ -34,9 +34,9 @@
 // ---- Configuration ---------------------------------------------------------
 
 var HEADER_ROW = 1;
-var TRACKING_NO_COL = 1; // Column A
-var STATUS_COL = 3;      // Column C
-var EXPECTED_HEADERS = [ 'tracking_no', 'customer_name', 'status', 'china_date', 'pak_date', 'notes' ];
+var TRACKING_NO_COL = 4; // Column D: China Tracking
+var STATUS_COL = 5;      // Column E: Status
+var EXPECTED_HEADERS = [ 's_no', 'inbound_date', 'client_name', 'china_tracking', 'status', 'vendors' ];
 var VALID_STATUSES = [ 'pending', 'china', 'pakistan' ];
 var ADMIN_EMAIL = 'you@example.com'; // Change this before running any setup function.
 
@@ -96,7 +96,7 @@ function handleEdit_( e ) {
 		// A row with data already in its other columns clearly isn't a
 		// blank new row, regardless of what oldValue does or doesn't say
 		// about this one cell.
-		var restOfRow = sheet.getRange( row, TRACKING_NO_COL + 1, 1, EXPECTED_HEADERS.length - 1 ).getValues()[ 0 ];
+		var restOfRow = sheet.getRange( row, TRACKING_NO_COL + 1, 1, EXPECTED_HEADERS.length - TRACKING_NO_COL ).getValues()[ 0 ];
 		var rowHasOtherData = restOfRow.some( function ( value ) { return String( value ).trim() !== ''; } );
 
 		if ( rowHasOtherData ) {
@@ -161,9 +161,9 @@ function revertHeaderRow_( range ) {
 /**
  * Same normalization the WP plugin's AJAX lookup uses (class-ajax.php's
  * normalize_tracking_no()) — strip everything but letters/digits, uppercase.
- * Keeping the duplicate check consistent with that means "SL-2026-005" and
- * "SL 2026 005" are correctly caught as the same number here too, not just
- * on the WordPress side.
+ * Keeping the duplicate check consistent with that means "DPK212654261638" and
+ * "dpk 2126 5426 1638" are correctly caught as the same number here too, not
+ * just on the WordPress side.
  */
 function normalizeTrackingNo_( value ) {
 	return String( value || '' ).toUpperCase().replace( /[^A-Z0-9]/g, '' );
@@ -220,7 +220,7 @@ function dailyIntegrityCheck() {
 		data.forEach( function ( row, i ) {
 			var rowNumber = i + 2;
 			var trackingNo = normalizeTrackingNo_( row[ 0 ] );
-			var status = String( row[ 2 ] ).trim().toLowerCase();
+			var status = String( row[ 4 ] ).trim().toLowerCase();
 
 			if ( trackingNo ) {
 				if ( seen[ trackingNo ] ) {
@@ -231,7 +231,7 @@ function dailyIntegrityCheck() {
 			}
 
 			if ( status && VALID_STATUSES.indexOf( status ) === -1 ) {
-				problems.push( 'Row ' + rowNumber + ': invalid status "' + row[ 2 ] + '"' );
+				problems.push( 'Row ' + rowNumber + ': invalid status "' + row[ 4 ] + '"' );
 			}
 		} );
 	}
@@ -253,7 +253,7 @@ function dailyIntegrityCheck() {
  * The header row gets a hard lock (only the current editor stays an
  * editor) — it should never change, full stop.
  *
- * The tracking_no column deliberately gets WARNING-ONLY protection
+ * The china_tracking column deliberately gets WARNING-ONLY protection
  * instead, not a hard lock. A hard lock on the whole column would also
  * block adding brand-new rows with new tracking numbers, which is normal,
  * expected editing — Sheets' native protection has no concept of "lock
@@ -281,10 +281,10 @@ function setupProtectedRanges() {
 
 	var rowHeadroom = 1000; // Room for future rows beyond whatever's filled in today.
 	var trackingNoRange = sheet.getRange( 2, TRACKING_NO_COL, rowHeadroom, 1 );
-	var trackingNoProtection = trackingNoRange.protect().setDescription( 'SpeedLine tracking_no column — confirm before editing' );
+	var trackingNoProtection = trackingNoRange.protect().setDescription( 'SpeedLine china_tracking column — confirm before editing' );
 	trackingNoProtection.setWarningOnly( true );
 
-	SpreadsheetApp.getActive().toast( 'Header row locked; tracking_no column has a warning-only protection.', 'Setup complete', 5 );
+	SpreadsheetApp.getActive().toast( 'Header row locked; china_tracking column has a warning-only protection.', 'Setup complete', 5 );
 }
 
 function setupStatusDropdown() {
@@ -296,7 +296,7 @@ function setupStatusDropdown() {
 		.setHelpText( 'Status must be one of: ' + VALID_STATUSES.join( ', ' ) )
 		.build();
 	sheet.getRange( 2, STATUS_COL, rowHeadroom, 1 ).setDataValidation( rule );
-	SpreadsheetApp.getActive().toast( 'Status dropdown applied to column C.', 'Setup complete', 5 );
+	SpreadsheetApp.getActive().toast( 'Status dropdown applied to column E.', 'Setup complete', 5 );
 }
 
 function createDailyIntegrityTrigger() {

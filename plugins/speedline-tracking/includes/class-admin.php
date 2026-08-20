@@ -464,7 +464,7 @@ class SpeedLine_Tracking_Admin {
 
 			<h2><?php esc_html_e( '1. Set up the Google Sheet', 'speedline-tracking' ); ?></h2>
 			<p><?php esc_html_e( 'Create a Google Sheet with exactly these column headers, in this order, in row 1:', 'speedline-tracking' ); ?></p>
-			<p><code>tracking_no, customer_name, status, china_date, pak_date, notes</code></p>
+			<p><code>S.No, Inbound Date, Client Name, China Tracking, Status, Vendors</code></p>
 			<p><?php esc_html_e( 'The status column must be one of: pending, china, pakistan.', 'speedline-tracking' ); ?></p>
 			<p><?php esc_html_e( 'Then publish it as CSV:', 'speedline-tracking' ); ?></p>
 			<ol>
@@ -526,28 +526,36 @@ class SpeedLine_Tracking_Admin {
 						<td><?php esc_html_e( 'No — always reverts, for anyone, including you.', 'speedline-tracking' ); ?></td>
 					</tr>
 					<tr>
-						<td><?php esc_html_e( 'tracking_no — a new row', 'speedline-tracking' ); ?></td>
-						<td><?php esc_html_e( 'Yes — this is the normal way to add a shipment. Expect a "you\'re editing a protected range" confirmation popup from Google (click OK) — that\'s the warning-only protection, not a block.', 'speedline-tracking' ); ?></td>
+						<td><?php esc_html_e( 'S.No', 'speedline-tracking' ); ?></td>
+						<td><?php esc_html_e( 'Yes — internal reference number.', 'speedline-tracking' ); ?></td>
 					</tr>
 					<tr>
-						<td><?php esc_html_e( 'tracking_no — an existing row', 'speedline-tracking' ); ?></td>
-						<td><?php esc_html_e( 'No — reverts. Delete the whole row and re-add it instead if it was entered wrong.', 'speedline-tracking' ); ?></td>
+						<td><?php esc_html_e( 'Inbound Date', 'speedline-tracking' ); ?></td>
+						<td><?php esc_html_e( 'Yes — date arrived at China warehouse.', 'speedline-tracking' ); ?></td>
 					</tr>
 					<tr>
-						<td><?php esc_html_e( 'tracking_no — a duplicate of another row', 'speedline-tracking' ); ?></td>
-						<td><?php esc_html_e( 'No — rejected on entry, whether it\'s a new row or an edit.', 'speedline-tracking' ); ?></td>
+						<td><?php esc_html_e( 'Client Name', 'speedline-tracking' ); ?></td>
+						<td><?php esc_html_e( 'Yes — freely editable customer name.', 'speedline-tracking' ); ?></td>
 					</tr>
 					<tr>
-						<td><?php esc_html_e( 'customer_name', 'speedline-tracking' ); ?></td>
-						<td><?php esc_html_e( 'Yes — freely editable, no restrictions.', 'speedline-tracking' ); ?></td>
+						<td><?php esc_html_e( 'China Tracking — a new row', 'speedline-tracking' ); ?></td>
+						<td><?php esc_html_e( 'Yes — this is the customer-facing tracking number. Expect a warning confirmation popup from Google (click OK).', 'speedline-tracking' ); ?></td>
 					</tr>
 					<tr>
-						<td><?php esc_html_e( 'status', 'speedline-tracking' ); ?></td>
-						<td><?php esc_html_e( 'Yes, but only to pending / china / pakistan — pick it from the dropdown; typing anything else is rejected.', 'speedline-tracking' ); ?></td>
+						<td><?php esc_html_e( 'China Tracking — an existing row', 'speedline-tracking' ); ?></td>
+						<td><?php esc_html_e( 'No — reverts. Delete the whole row and re-add it instead.', 'speedline-tracking' ); ?></td>
 					</tr>
 					<tr>
-						<td><?php esc_html_e( 'china_date, pak_date, notes', 'speedline-tracking' ); ?></td>
-						<td><?php esc_html_e( 'Yes — freely editable, no restrictions or format checks.', 'speedline-tracking' ); ?></td>
+						<td><?php esc_html_e( 'China Tracking — a duplicate', 'speedline-tracking' ); ?></td>
+						<td><?php esc_html_e( 'No — rejected on entry. Tracking numbers must be unique.', 'speedline-tracking' ); ?></td>
+					</tr>
+					<tr>
+						<td><?php esc_html_e( 'Status', 'speedline-tracking' ); ?></td>
+						<td><?php esc_html_e( 'Yes, but only to pending / china / pakistan via dropdown.', 'speedline-tracking' ); ?></td>
+					</tr>
+					<tr>
+						<td><?php esc_html_e( 'Vendors', 'speedline-tracking' ); ?></td>
+						<td><?php esc_html_e( 'Yes — freely editable vendor name.', 'speedline-tracking' ); ?></td>
 					</tr>
 					<tr>
 						<td><?php esc_html_e( 'Deleting an entire row', 'speedline-tracking' ); ?></td>
@@ -559,7 +567,7 @@ class SpeedLine_Tracking_Admin {
 					</tr>
 				</tbody>
 			</table>
-			<p><?php esc_html_e( 'One limitation worth knowing: if Google doesn\'t report what a tracking_no cell contained before a blocked edit (this happens for some edit methods, like clearing the cell before retyping), the guard can\'t automatically restore it. It will tell you plainly when that happens and to press Ctrl+Z — Google Sheets\' own undo history isn\'t affected by anything this script does, so that always works even when the automatic restore can\'t.', 'speedline-tracking' ); ?></p>
+			<p><?php esc_html_e( 'One limitation worth knowing: if Google doesn\'t report what a China Tracking cell contained before a blocked edit (this happens for some edit methods, like clearing the cell before retyping), the guard can\'t automatically restore it. It will tell you plainly when that happens and to press Ctrl+Z — Google Sheets\' own undo history isn\'t affected by anything this script does, so that always works even when the automatic restore can\'t.', 'speedline-tracking' ); ?></p>
 			<p><?php esc_html_e( 'Setup (done once, directly in the Google Sheet — nothing to do in WordPress for this part):', 'speedline-tracking' ); ?></p>
 			<ol>
 				<li><?php esc_html_e( 'In the sheet: Extensions → Apps Script', 'speedline-tracking' ); ?></li>
@@ -578,7 +586,7 @@ class SpeedLine_Tracking_Admin {
 			<p><?php esc_html_e( 'If the sheet\'s column headers don\'t match the expected schema exactly, the sync is aborted and the last successfully synced data is kept as-is — nothing is overwritten with bad data. Turn on Debug Logging in Settings to have mismatches and fetch errors written to the PHP error log.', 'speedline-tracking' ); ?></p>
 			<p><?php esc_html_e( 'The Shipments page shows a Sync Health indicator: green means the last successful sync is recent enough to trust, amber means it\'s running later than expected (often just a quiet site — see the WP-Cron note above), red means it hasn\'t succeeded in a long time or has never run. After 3 sync failures in a row, an email is sent to the site\'s admin address automatically — you don\'t need to keep checking this page to notice a real problem.', 'speedline-tracking' ); ?></p>
 			<p><?php esc_html_e( '"Export CSV" on the Shipments page downloads whatever is currently cached as a plain CSV file — useful as a manual backup, or if the Google Sheet is ever temporarily unreachable and you need a snapshot of the last known-good data.', 'speedline-tracking' ); ?></p>
-			<p><?php esc_html_e( 'The shipments table has a search box (matches tracking number, customer name, status, or notes — anything in the row) and sortable columns — click a column header to sort by it, click again to reverse the order. Both run instantly in your browser against the currently cached data; neither triggers a sync or touches the Google Sheet.', 'speedline-tracking' ); ?></p>
+					<p><?php esc_html_e( 'The shipments table has a search box (matches tracking number, client name, status, vendor, or inbound date — anything in the row) and sortable columns — click a column header to sort by it, click again to reverse the order. Both run instantly in your browser against the currently cached data; neither triggers a sync or touches the Google Sheet.', 'speedline-tracking' ); ?></p>
 
 			<h2><?php esc_html_e( '4. Cache duration', 'speedline-tracking' ); ?></h2>
 			<p><?php esc_html_e( 'The cache duration setting (15/30/60 minutes) controls how long synced data is kept before the next scheduled sync is expected to refresh it. It does not change how often WP-Cron checks — that interval is fixed at 30 minutes.', 'speedline-tracking' ); ?></p>
@@ -588,7 +596,7 @@ class SpeedLine_Tracking_Admin {
 				<?php
 				printf(
 					/* translators: %s: the [speedline_track] shortcode. */
-					esc_html__( 'Add the %s shortcode to any page or post. It shows a tracking-number input; customers get a 3-step progress indicator (Registered → China → Pakistan) with dates and any notes, looked up live from the most recently synced data.', 'speedline-tracking' ),
+					esc_html__( 'Add the %s shortcode to any page or post. It shows a tracking-number input; customers get a 3-step progress indicator (Registered → China → Pakistan) with the inbound date and vendor displayed, looked up live from the most recently synced data.', 'speedline-tracking' ),
 					'<code>[speedline_track]</code>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- hardcoded literal, not translator/user content.
 				);
 				?>
@@ -603,7 +611,7 @@ class SpeedLine_Tracking_Admin {
 				);
 				?>
 			</p>
-			<p><?php esc_html_e( 'Tracking numbers are matched regardless of case, spaces, or hyphens — "sl2026001", "SL 2026 001", and "SL-2026-001" all find the same shipment.', 'speedline-tracking' ); ?></p>
+			<p><?php esc_html_e( 'Tracking numbers are matched regardless of case, spaces, or hyphens — "dpk212654261638", "DPK 2126 5426 1638", and "DPK-2126-5426-1638" all find the same shipment.', 'speedline-tracking' ); ?></p>
 
 			<h2><?php esc_html_e( '6. Customize the widget\'s look', 'speedline-tracking' ); ?></h2>
 			<p>
@@ -757,7 +765,7 @@ class SpeedLine_Tracking_Admin {
 						type="search"
 						id="sl-shipments-search"
 						class="regular-text"
-						placeholder="<?php esc_attr_e( 'Search by tracking no., customer, status, notes…', 'speedline-tracking' ); ?>"
+						placeholder="<?php esc_attr_e( 'Search by tracking no., client, status, vendor…', 'speedline-tracking' ); ?>"
 					/>
 					<span id="sl-shipments-search-status" class="screen-reader-text" role="status" aria-live="polite"></span>
 				</p>
@@ -766,12 +774,12 @@ class SpeedLine_Tracking_Admin {
 			<table class="widefat striped" id="sl-shipments-table">
 				<thead>
 					<tr>
-						<th data-sort-key="tracking_no" tabindex="0" role="button" aria-sort="none"><?php esc_html_e( 'Tracking No.', 'speedline-tracking' ); ?></th>
-						<th data-sort-key="customer_name" tabindex="0" role="button" aria-sort="none"><?php esc_html_e( 'Customer', 'speedline-tracking' ); ?></th>
+						<th data-sort-key="s_no" tabindex="0" role="button" aria-sort="none"><?php esc_html_e( 'S.No', 'speedline-tracking' ); ?></th>
+						<th data-sort-key="client_name" tabindex="0" role="button" aria-sort="none"><?php esc_html_e( 'Client', 'speedline-tracking' ); ?></th>
+						<th data-sort-key="china_tracking" tabindex="0" role="button" aria-sort="none"><?php esc_html_e( 'China Tracking', 'speedline-tracking' ); ?></th>
 						<th data-sort-key="status" tabindex="0" role="button" aria-sort="none"><?php esc_html_e( 'Status', 'speedline-tracking' ); ?></th>
-						<th data-sort-key="china_date" tabindex="0" role="button" aria-sort="none"><?php esc_html_e( 'China Date', 'speedline-tracking' ); ?></th>
-						<th data-sort-key="pak_date" tabindex="0" role="button" aria-sort="none"><?php esc_html_e( 'Pakistan Date', 'speedline-tracking' ); ?></th>
-						<th data-sort-key="notes" tabindex="0" role="button" aria-sort="none"><?php esc_html_e( 'Notes', 'speedline-tracking' ); ?></th>
+						<th data-sort-key="vendors" tabindex="0" role="button" aria-sort="none"><?php esc_html_e( 'Vendors', 'speedline-tracking' ); ?></th>
+						<th data-sort-key="inbound_date" tabindex="0" role="button" aria-sort="none"><?php esc_html_e( 'Inbound Date', 'speedline-tracking' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -782,12 +790,12 @@ class SpeedLine_Tracking_Admin {
 					<?php else : ?>
 						<?php foreach ( $shipments as $shipment ) : ?>
 							<tr data-row="1">
-								<td data-col="tracking_no"><?php echo esc_html( $shipment['tracking_no'] ?? '' ); ?></td>
-								<td data-col="customer_name"><?php echo esc_html( $shipment['customer_name'] ?? '' ); ?></td>
+								<td data-col="s_no"><?php echo esc_html( $shipment['s_no'] ?? '' ); ?></td>
+								<td data-col="client_name"><?php echo esc_html( $shipment['client_name'] ?? '' ); ?></td>
+								<td data-col="china_tracking"><?php echo esc_html( $shipment['china_tracking'] ?? '' ); ?></td>
 								<td data-col="status"><?php echo esc_html( $shipment['status'] ?? '' ); ?></td>
-								<td data-col="china_date"><?php echo esc_html( $shipment['china_date'] ?? '' ); ?></td>
-								<td data-col="pak_date"><?php echo esc_html( $shipment['pak_date'] ?? '' ); ?></td>
-								<td data-col="notes"><?php echo esc_html( $shipment['notes'] ?? '' ); ?></td>
+								<td data-col="vendors"><?php echo esc_html( $shipment['vendors'] ?? '' ); ?></td>
+								<td data-col="inbound_date"><?php echo esc_html( $shipment['inbound_date'] ?? '' ); ?></td>
 							</tr>
 						<?php endforeach; ?>
 					<?php endif; ?>
@@ -847,12 +855,12 @@ class SpeedLine_Tracking_Admin {
 			fputcsv(
 				$output,
 				array(
-					$shipment['tracking_no'] ?? '',
-					$shipment['customer_name'] ?? '',
+					$shipment['s_no'] ?? '',
+					$shipment['inbound_date'] ?? '',
+					$shipment['client_name'] ?? '',
+					$shipment['china_tracking'] ?? '',
 					$shipment['status'] ?? '',
-					$shipment['china_date'] ?? '',
-					$shipment['pak_date'] ?? '',
-					$shipment['notes'] ?? '',
+					$shipment['vendors'] ?? '',
 				)
 			);
 		}

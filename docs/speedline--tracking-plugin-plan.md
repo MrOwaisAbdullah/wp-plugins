@@ -71,9 +71,11 @@ Features:
 
 | Column | Key | Values |
 |---|---|---|
-| A | `tracking_no` | Unique, e.g. `SL-2026-001` |
-| B | `customer_name` | Free text |
-| C | `status` | `pending` / `china` / `pakistan` |
-| D | `china_date` | Date string, e.g. `04 Aug 2026` |
-| E | `pak_date` | Date string |
-| F | `notes` | Optional free text |
+| A | `s_no` | Internal reference, e.g. `SM1001` |
+| B | `inbound_date` | Date string, e.g. `04 Aug 2026` |
+| C | `client_name` | Free text |
+| D | `china_tracking` | Unique, e.g. `DPK212654261638` |
+| E | `status` | `pending` / `china` / `pakistan` |
+| F | `vendors` | Vendor name |
+
+This schema reflects the client's actual Google Sheet structure. The plugin has been updated to use `china_tracking` as the customer-facing tracking number key, `inbound_date` for the China warehouse arrival date, and the `status` column controls the 3-step progress indicator (`pending` → `china` → `pakistan`).

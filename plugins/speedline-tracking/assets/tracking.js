@@ -93,8 +93,8 @@
 		var i18n = window.speedlineTracking.i18n;
 		var steps = [
 			{ label: i18n.stepRegistered, date: '' },
-			{ label: i18n.stepChina, date: shipment.china_date },
-			{ label: i18n.stepPakistan, date: shipment.pak_date }
+			{ label: i18n.stepChina, date: shipment.inbound_date },
+			{ label: i18n.stepPakistan, date: '' }
 		];
 
 		// "pending" means only the first step (Registered) is reached yet;
@@ -112,12 +112,12 @@
 		// the China→Pakistan line still rendered fully filled).
 		//
 		// Driven by `status` alone, not date presence: staff pre-fill planned/
-		// estimated dates (a future pak_date entered while still in transit
+		// estimated dates (a future date entered while still in transit
 		// through China, for example) ahead of the leg actually completing,
 		// so "this date field has a value" is not proof the step happened —
 		// only the status field is. An earlier version of this trusted a
 		// present date as a fallback signal and re-introduced the exact same
-		// bug via a different path (a pre-filled future pak_date made the
+		// bug via a different path (a pre-filled future date made the
 		// line render fully filled early) — status is the only source of
 		// truth for "reached", full stop.
 		var lineFill = [
@@ -136,6 +136,13 @@
 		summary.className = 'sl-tracking__summary';
 		summary.textContent = summaryFor( shipment.status );
 		container.appendChild( summary );
+
+		if ( shipment.vendors ) {
+			var vendorBox = document.createElement( 'p' );
+			vendorBox.className = 'sl-tracking__vendor';
+			vendorBox.textContent = i18n.vendorLabel + ': ' + shipment.vendors;
+			container.appendChild( vendorBox );
+		}
 
 		var list = document.createElement( 'ol' );
 		list.className = 'sl-tracking__steps';
@@ -172,23 +179,6 @@
 		} );
 
 		container.appendChild( list );
-
-		if ( shipment.notes ) {
-			var notesBox = document.createElement( 'div' );
-			notesBox.className = 'sl-tracking__notes';
-
-			var notesLabel = document.createElement( 'span' );
-			notesLabel.className = 'sl-tracking__notes-label';
-			notesLabel.textContent = i18n.notesLabel;
-			notesBox.appendChild( notesLabel );
-
-			var notesText = document.createElement( 'p' );
-			notesText.className = 'sl-tracking__notes-text';
-			notesText.textContent = shipment.notes;
-			notesBox.appendChild( notesText );
-
-			container.appendChild( notesBox );
-		}
 	}
 
 	/**

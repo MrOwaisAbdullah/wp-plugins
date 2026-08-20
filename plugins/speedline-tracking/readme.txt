@@ -1,5 +1,5 @@
 === SpeedLine Tracking ===
-Contributors: your-wporg-username
+Contributors: mrowaisabdullah
 Tags: shipment-tracking, google-sheets, tracking, logistics, csv
 Requires at least: 6.0
 Tested up to: 7.0
@@ -42,7 +42,7 @@ A Google Sheet you publish to the web as CSV. The plugin fetches it on a schedul
 
 = What columns does the sheet need? =
 
-Exactly: `tracking_no, customer_name, status, china_date, pak_date, notes`, in that order, in row 1. The `status` column must be one of `pending`, `china`, or `pakistan`. Full setup instructions are on the plugin's Help page.
+Exactly: `s_no, inbound_date, client_name, china_tracking, status, vendors`, in that order, in row 1. The `status` column must be one of `pending`, `china`, or `pakistan`. Full setup instructions are on the plugin's Help page.
 
 = Can I customize the tracking widget's appearance? =
 

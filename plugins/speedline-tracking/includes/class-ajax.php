@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Phase 2: `wp_ajax_nopriv_sl_track` handler reading from the shipments
  * transient, with per-IP rate limiting (20 lookups/hour, `sl_rl_{hash(ip)}`).
+ * Customers look up their shipment by China Tracking number.
  *
  * @see docs/speedline--tracking-plugin-plan.md
  */
@@ -61,11 +62,12 @@ class SpeedLine_Tracking_Ajax {
 		$shipments = get_transient( SpeedLine_Tracking_Sync::TRANSIENT );
 		$shipments = is_array( $shipments ) ? $shipments : array();
 
-		// Match regardless of case or separators — "sl2026001", "SL 2026 001",
-		// and "SL-2026-001" all resolve to the same shipment. Normalizing here,
-		// not at storage time, keeps the cached data exactly as the sheet has
-		// it (see class-sync.php); collisions aren't a concern since tracking
-		// numbers are unique per the frozen schema.
+		// Match regardless of case or separators — "dpk212654261638", "DPK
+		// 2126 5426 1638", and "DPK-2126-5426-1638" all resolve to the same
+		// shipment. Normalizing here, not at storage time, keeps the cached
+		// data exactly as the sheet has it (see class-sync.php); collisions
+		// aren't a concern since tracking numbers are unique per the frozen
+		// schema.
 		$normalized = array();
 		foreach ( $shipments as $key => $shipment_row ) {
 			$normalized[ self::normalize_tracking_no( $key ) ] = $shipment_row;
@@ -81,10 +83,12 @@ class SpeedLine_Tracking_Ajax {
 
 		wp_send_json_success(
 			array(
-				'status'     => $shipment['status'],
-				'china_date' => $shipment['china_date'],
-				'pak_date'   => $shipment['pak_date'],
-				'notes'      => $shipment['notes'],
+				'china_tracking' => $shipment['china_tracking'],
+				'client_name'    => $shipment['client_name'],
+				's_no'           => $shipment['s_no'],
+				'inbound_date'   => $shipment['inbound_date'],
+				'vendors'        => $shipment['vendors'],
+				'status'         => $shipment['status'],
 			)
 		);
 	}

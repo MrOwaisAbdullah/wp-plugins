@@ -8,10 +8,11 @@ Full phased spec: [`docs/speedline--tracking-plugin-plan.md`](../../docs/speedli
 
 Full plugin review (security/WPCS/repo-guidelines/tests/accessibility,
 2026-08-14 — no security findings; every other flagged item fixed same-day,
-see the report's "Fixes Applied" section for exact outcomes and the two
-items left deliberately incomplete — a WP.org username placeholder in
-`readme.txt`, and `Plugin URI`/`Author URI` left out of the plugin header
-rather than fabricated):
+see the report's "Fixes Applied" section for exact outcomes; the WP.org
+username placeholder in `readme.txt` is now resolved — `Contributors:
+mrowaisabdullah`, the real account (pending approval as of 2026-08-19) —
+and `Plugin URI`/`Author URI` remain left out of the plugin header rather
+than fabricated):
 [`docs/speedline-tracking-review-report.md`](../../docs/speedline-tracking-review-report.md).
 PHPUnit starting points for the plugin's pure-logic functions are at
 [`tests/`](tests/) (`test-sanitization-sample.php`,
@@ -70,14 +71,14 @@ fact.
 **What it does:**
 
 - **Header row locked.** Nobody but the sheet owner can edit row 1.
-- **Tracking numbers can't be changed once set.** Editing an existing
-  `tracking_no` cell reverts the edit — the row has to be deleted and
+- **China Tracking numbers can't be changed once set.** Editing an existing
+  `china_tracking` cell reverts the edit — the row has to be deleted and
   re-added instead. Adding a *new* row with a new tracking number still
   works normally.
 - **Duplicate tracking numbers are blocked** at entry time, matched the
   same way the plugin's own front-end lookup matches them — ignoring case,
-  spaces, and hyphens, so `SL-2026-005` and `SL 2026 005` are correctly
-  treated as the same number.
+  spaces, and hyphens, so `DPK212654261638` and `dpk 2126 5426 1638` are
+  correctly treated as the same number.
 - **Status is a dropdown**, restricted to `pending` / `china` / `pakistan`
   — typing anything else is rejected.
 - **A daily email** to the admin address if the header has drifted, a
@@ -106,11 +107,11 @@ fact.
    it's not a real test of anything; it just means you clicked Run on the
    wrong function.
 
-After that one-time setup, the header lock / tracking-number guard / status
+After that one-time setup, the header lock / china-tracking-number guard / status
 dropdown are all live immediately, and the daily check runs on its own
 schedule — nothing further to do from either the sheet or WordPress side.
 To actually verify `onEdit` works, go to the spreadsheet itself (not the
-script editor) and try editing row 1 or an existing `tracking_no` — that's
+script editor) and try editing row 1 or an existing `china_tracking` — that's
 a real edit event, which is what triggers it correctly.
 
 Re-running any of the three setup functions later (e.g. after adding many

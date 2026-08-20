@@ -148,6 +148,12 @@
 	line-height: 1.5;
 }
 
+.sl-tracking__vendor {
+	margin: 0 0 1em;
+	font-size: 0.88em;
+	color: var(--sl-text-muted);
+}
+
 .sl-tracking__message {
 	margin: 1.5em 0 0;
 	color: var(--sl-text-muted);
@@ -297,42 +303,17 @@
 	color: var(--sl-text-muted);
 }
 
-.sl-tracking__notes {
-	position: relative;
-	margin-top: 1.25em;
-	padding: 0.85em 1em;
-	background: var(--sl-surface-muted);
-	border-left: 3px solid var(--sl-accent);
-	border-radius: var(--sl-radius);
-}
-
-.sl-tracking__notes-label {
-	display: block;
-	margin-bottom: 0.3em;
-	font-size: 0.75em;
-	font-weight: 700;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
-	color: var(--sl-text-muted);
-}
-
-.sl-tracking__notes-text {
-	margin: 0;
-	font-size: 0.92em;
-	line-height: 1.5;
-}
-
 .sl-tracking__updated {
 	margin: 1.25em 0 0;
 	font-size: 0.82em;
 	color: var(--sl-text-muted);
 }
 
-.sl-tracking__message,
-.sl-tracking__result-heading,
-.sl-tracking__summary,
-.sl-tracking__steps,
-.sl-tracking__notes {
+	.sl-tracking__message,
+	.sl-tracking__result-heading,
+	.sl-tracking__summary,
+	.sl-tracking__vendor,
+	.sl-tracking__steps {
 	animation: sl-fade-up 0.3s var(--sl-ease) both;
 }
 
@@ -386,8 +367,8 @@
 	.sl-tracking__message,
 	.sl-tracking__result-heading,
 	.sl-tracking__summary,
+	.sl-tracking__vendor,
 	.sl-tracking__steps,
-	.sl-tracking__notes,
 	.sl-tracking__spinner {
 		animation: none !important;
 	}

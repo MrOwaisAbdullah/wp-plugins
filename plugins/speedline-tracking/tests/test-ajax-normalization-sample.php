@@ -24,17 +24,17 @@ class Test_SpeedLine_Tracking_Ajax_Normalization extends WP_UnitTestCase {
 
 	public function provider_equivalent_forms(): array {
 		return array(
-			'canonical hyphenated form' => array( 'SL-2026-001', 'SL2026001' ),
-			'lowercase, hyphenated'     => array( 'sl-2026-001', 'SL2026001' ),
-			'spaces instead of hyphens' => array( 'SL 2026 001', 'SL2026001' ),
-			'no separators at all'     => array( 'sl2026001', 'SL2026001' ),
-			'mixed separators'         => array( 'SL 2026-001', 'SL2026001' ),
-			'extra surrounding spaces' => array( '  SL-2026-001  ', 'SL2026001' ),
+			'canonical hyphenated form' => array( 'DPK-2126-5426-1638', 'DPK212654261638' ),
+			'lowercase, hyphenated'     => array( 'dpk-2126-5426-1638', 'DPK212654261638' ),
+			'spaces instead of hyphens' => array( 'DPK 2126 5426 1638', 'DPK212654261638' ),
+			'no separators at all'     => array( 'dpk212654261638', 'DPK212654261638' ),
+			'mixed separators'         => array( 'DPK 2126-5426-1638', 'DPK212654261638' ),
+			'extra surrounding spaces' => array( '  DPK-2126-5426-1638  ', 'DPK212654261638' ),
 		);
 	}
 
 	public function test_all_equivalent_forms_actually_match_each_other(): void {
-		$forms = array( 'SL-2026-001', 'sl-2026-001', 'SL 2026 001', 'sl2026001', 'SL 2026-001' );
+		$forms = array( 'DPK-2126-5426-1638', 'dpk-2126-5426-1638', 'DPK 2126 5426 1638', 'dpk212654261638', 'DPK 2126-5426-1638' );
 		$normalized = array_map( array( 'SpeedLine_Tracking_Ajax', 'normalize_tracking_no' ), $forms );
 
 		// All five different-looking inputs must collapse to one value —
@@ -45,8 +45,8 @@ class Test_SpeedLine_Tracking_Ajax_Normalization extends WP_UnitTestCase {
 
 	public function test_different_tracking_numbers_stay_distinct(): void {
 		$this->assertNotSame(
-			SpeedLine_Tracking_Ajax::normalize_tracking_no( 'SL-2026-001' ),
-			SpeedLine_Tracking_Ajax::normalize_tracking_no( 'SL-2026-002' )
+			SpeedLine_Tracking_Ajax::normalize_tracking_no( 'DPK-2126-5426-1638' ),
+			SpeedLine_Tracking_Ajax::normalize_tracking_no( 'DPK-2126-5426-1639' )
 		);
 	}
 }

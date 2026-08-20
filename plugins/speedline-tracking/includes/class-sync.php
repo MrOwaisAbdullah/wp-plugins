@@ -11,14 +11,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Phase 1: fetch the configured Google Sheet CSV, validate headers against the
- * frozen schema (tracking_no, customer_name, status, china_date, pak_date, notes),
+ * frozen schema (s_no, inbound_date, client_name, china_tracking, status, vendors),
  * and store the parsed result in the `speedline_shipments` transient.
  *
  * @see docs/speedline--tracking-plugin-plan.md
  */
 class SpeedLine_Tracking_Sync {
 
-	const EXPECTED_HEADERS = array( 'tracking_no', 'customer_name', 'status', 'china_date', 'pak_date', 'notes' );
+	const EXPECTED_HEADERS = array( 's_no', 'inbound_date', 'client_name', 'china_tracking', 'status', 'vendors' );
 
 	const TRANSIENT = 'speedline_shipments';
 
@@ -73,7 +73,7 @@ class SpeedLine_Tracking_Sync {
 			// sheet-side validation) — normalize case once here rather than
 			// defending against "China"/"CHINA" at every place that reads it.
 			$keyed['status'] = strtolower( $keyed['status'] );
-			$shipments[ $keyed['tracking_no'] ] = $keyed;
+			$shipments[ $keyed['china_tracking'] ] = $keyed;
 		}
 
 		// A valid header with zero surviving rows is treated the same as a
@@ -192,7 +192,7 @@ class SpeedLine_Tracking_Sync {
 
 		// Parse via a stream with fgetcsv(), not explode("\n") + str_getcsv() per
 		// line — a quoted field can contain an embedded newline (a multi-line
-		// `notes` entry typed with Shift+Enter in Sheets), and pre-splitting on
+		// `vendors` entry typed with Shift+Enter in Sheets), and pre-splitting on
 		// newlines would cut that row in half.
 		$stream = fopen( 'php://temp', 'r+' );
 		fwrite( $stream, $body );

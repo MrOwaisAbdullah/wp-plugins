@@ -77,14 +77,14 @@ class SpeedLine_Tracking_Shortcode {
 					'day'               => __( 'day', 'speedline-tracking' ),
 					'days'              => __( 'days', 'speedline-tracking' ),
 					'trackingLabel'     => __( 'Tracking', 'speedline-tracking' ),
-					'arrivedLabel'      => __( 'Arrived', 'speedline-tracking' ),
-					'notesLabel'        => __( 'Notes', 'speedline-tracking' ),
-					'summaryPending'    => __( 'Your shipment has been registered and is awaiting pickup.', 'speedline-tracking' ),
+'arrivedLabel'      => __( 'Arrived', 'speedline-tracking' ),
+				'summaryPending'    => __( 'Your shipment has been registered and is awaiting pickup.', 'speedline-tracking' ),
 					'summaryChina'      => __( 'Your shipment has arrived in China warehouse and is being processed for the next leg.', 'speedline-tracking' ),
 					'summaryPakistan'   => __( 'Your shipment has arrived in Pakistan warehouse.', 'speedline-tracking' ),
 					'rateLimitPrefix'   => __( 'Try again in', 'speedline-tracking' ),
 					'rateLimitReady'    => __( 'You can look up your shipment again now.', 'speedline-tracking' ),
-					'tryAgain'          => __( 'Try Again', 'speedline-tracking' ),
+					'vendorLabel'     => __( 'Vendor', 'speedline-tracking' ),
+				'tryAgain'          => __( 'Try Again', 'speedline-tracking' ),
 				),
 			)
 		);

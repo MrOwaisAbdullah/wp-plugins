@@ -7,6 +7,7 @@ Monorepo for custom WordPress plugins. Each plugin lives under `plugins/<plugin-
 | Plugin | Status | Spec |
 |---|---|---|
 | [speedline-tracking](plugins/speedline-tracking/readme.md) | In development | [`docs/speedline--tracking-plugin-plan.md`](docs/speedline--tracking-plugin-plan.md) |
+| [octively-chat-widget](plugins/octively-chat-widget/readme.md) | In development, unverified in Local | [`docs/octively-oauth-connect-plugin-tasks.md`](docs/octively-oauth-connect-plugin-tasks.md), [`docs/octively-chat-widget-distribution-plan.md`](docs/octively-chat-widget-distribution-plan.md) |
 
 ## Downloading a plugin
 
