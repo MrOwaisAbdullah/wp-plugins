@@ -1,0 +1,204 @@
+.octively-settings-wrap {
+	max-width: 1200px;
+}
+
+.octively-settings-wrap h1 {
+	margin-bottom: 20px;
+}
+
+.octively-columns {
+	display: flex;
+	align-items: flex-start;
+	gap: 32px;
+}
+
+.octively-main-col {
+	flex: 1 1 auto;
+	min-width: 0;
+	max-width: 720px;
+}
+
+.octively-sidebar {
+	flex: 0 0 280px;
+	position: sticky;
+	top: 32px;
+}
+
+.octively-sidebar-box {
+	margin-bottom: 16px;
+	padding: 14px 16px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+
+.octively-sidebar-box h3 {
+	margin: 0 0 8px;
+	font-size: 13px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #646970;
+}
+
+.octively-sidebar-box ul {
+	margin: 0;
+	list-style: none;
+	padding: 0;
+}
+
+.octively-sidebar-box li {
+	margin-bottom: 6px;
+}
+
+.octively-sidebar-box p {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.6;
+	color: #646970;
+}
+
+.octively-sidebar-box--muted {
+	background: transparent;
+	border: none;
+	padding: 0 16px;
+}
+
+@media (max-width: 960px) {
+	.octively-columns {
+		flex-direction: column;
+	}
+
+	.octively-sidebar {
+		flex-basis: auto;
+		width: 100%;
+		position: static;
+	}
+}
+
+.octively-settings-wrap h2 {
+	margin: 0 0 6px;
+	padding-top: 4px;
+	font-size: 16px;
+}
+
+.octively-settings-wrap hr {
+	margin: 28px 0;
+	border: none;
+	border-top: 1px solid #dcdcde;
+}
+
+.octively-settings-wrap .description {
+	max-width: 640px;
+	line-height: 1.6;
+}
+
+/* ── Status card (widget active/inactive, connected bot status) ── */
+
+.octively-settings-wrap .octively-status-card {
+	margin: 16px 0;
+	padding: 14px 18px;
+	border-left: 4px solid #a7aaad;
+	background: #fff;
+	border-radius: 0 4px 4px 0;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.octively-settings-wrap .octively-status-card p {
+	margin: 0 0 6px;
+}
+
+.octively-settings-wrap .octively-status-card p:last-child {
+	margin-bottom: 0;
+}
+
+.octively-settings-wrap .octively-status-card strong {
+	display: block;
+	margin-bottom: 4px;
+	font-size: 14px;
+}
+
+.octively-settings-wrap .octively-status-card--active {
+	border-left-color: #00a32a;
+}
+
+.octively-settings-wrap .octively-status-card--inactive {
+	border-left-color: #dba617;
+}
+
+/* ── Embed key field row ── */
+
+.octively-settings-wrap #octively-embed-key-input {
+	min-width: 340px;
+	font-family: Consolas, Monaco, monospace;
+}
+
+.octively-settings-wrap #octively-test-key {
+	margin-left: 8px;
+}
+
+.octively-settings-wrap #octively-test-key-result {
+	display: block;
+	margin-top: 8px;
+	font-size: 13px;
+}
+
+/* ── Getting Started ── */
+
+.octively-settings-wrap .octively-getting-started {
+	margin: 16px 0 24px;
+	padding: 14px 18px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-left: 4px solid #2271b1;
+	border-radius: 0 4px 4px 0;
+}
+
+.octively-settings-wrap .octively-getting-started summary {
+	cursor: pointer;
+	font-weight: 600;
+	font-size: 14px;
+}
+
+.octively-settings-wrap .octively-getting-started[open] summary {
+	margin-bottom: 10px;
+}
+
+.octively-settings-wrap .octively-getting-started ol {
+	margin: 0 0 2px 20px;
+	list-style: decimal;
+}
+
+.octively-settings-wrap .octively-getting-started li {
+	margin-bottom: 8px;
+	line-height: 1.6;
+}
+
+.octively-settings-wrap .octively-getting-started li:last-child {
+	margin-bottom: 0;
+}
+
+/* ── Troubleshooting list ── */
+
+.octively-settings-wrap .octively-help-list {
+	max-width: 640px;
+	list-style: none;
+	padding: 0;
+	margin: 12px 0 0;
+}
+
+.octively-settings-wrap .octively-help-list li {
+	padding: 10px 14px;
+	margin-bottom: 8px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	line-height: 1.6;
+}
+
+.octively-settings-wrap .octively-help-list li:last-child {
+	margin-bottom: 0;
+}
+
+.octively-settings-wrap .octively-help-list strong {
+	color: #1d2327;
+}
