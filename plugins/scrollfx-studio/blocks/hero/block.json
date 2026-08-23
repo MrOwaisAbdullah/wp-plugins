@@ -1,0 +1,158 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "scrollfx-studio/hero",
+	"version": "0.1.0",
+	"title": "ScrollFX Hero",
+	"category": "media",
+	"description": "Scroll-scrubbed video-frame hero section.",
+	"textdomain": "scrollfx-studio",
+	"attributes": {
+		"sequenceId": {
+			"type": "number",
+			"default": 0
+		},
+		"template": {
+			"type": "string",
+			"default": ""
+		},
+		"kicker": {
+			"type": "string",
+			"default": ""
+		},
+		"scrim": {
+			"type": "number",
+			"default": 0
+		},
+		"headingSizeUnit": {
+			"type": "string",
+			"default": "px"
+		},
+		"heightVh": {
+			"type": "number",
+			"default": 100
+		},
+		"scrollLength": {
+			"type": "number",
+			"default": 3
+		},
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"subheading": {
+			"type": "string",
+			"default": ""
+		},
+		"headingTag": {
+			"type": "string",
+			"default": "h2"
+		},
+		"disablePinMobile": {
+			"type": "boolean",
+			"default": false
+		},
+		"mobileZoom": {
+			"type": "boolean",
+			"default": false
+		},
+		"easing": {
+			"type": "string",
+			"default": "linear"
+		},
+		"reverse": {
+			"type": "boolean",
+			"default": false
+		},
+		"mobileStride": {
+			"type": "number",
+			"default": 1
+		},
+		"textAnimation": {
+			"type": "string",
+			"default": "fadeUp"
+		},
+		"textColor": {
+			"type": "string",
+			"default": ""
+		},
+		"accentColor": {
+			"type": "string",
+			"default": ""
+		},
+		"headingFont": {
+			"type": "string",
+			"default": ""
+		},
+		"headingSize": {
+			"type": "number",
+			"default": 0
+		},
+		"subSize": {
+			"type": "number",
+			"default": 0
+		},
+		"headingWeight": {
+			"type": "string",
+			"default": ""
+		},
+		"headingTracking": {
+			"type": "number",
+			"default": 0
+		},
+		"headingUppercase": {
+			"type": "boolean",
+			"default": false
+		},
+		"textShadow": {
+			"type": "boolean",
+			"default": false
+		},
+		"overlayAlign": {
+			"type": "string",
+			"default": "center"
+		},
+		"overlayVPosition": {
+			"type": "string",
+			"default": "bottom"
+		},
+		"ctaText": {
+			"type": "string",
+			"default": ""
+		},
+		"ctaUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"ctaNewTab": {
+			"type": "boolean",
+			"default": false
+		},
+		"ctaStyle": {
+			"type": "string",
+			"default": "primary"
+		},
+		"cta2Text": {
+			"type": "string",
+			"default": ""
+		},
+		"cta2Url": {
+			"type": "string",
+			"default": ""
+		},
+		"cta2NewTab": {
+			"type": "boolean",
+			"default": false
+		},
+		"cta2Style": {
+			"type": "string",
+			"default": "ghost"
+		}
+	},
+	"supports": {
+		"align": ["wide", "full"],
+		"html": false
+	},
+	"editorScript": "scfx-editor",
+	"editorStyle": "scfx-hero"
+}

@@ -1,0 +1,44 @@
+/* ScrollFX Studio — sequence generation panel styles. */
+
+.scfx-panel-summary {
+	margin: 0 0 12px;
+	padding: 8px 10px;
+	background: #f0f6fc;
+	border-left: 3px solid #2271b1;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.scfx-panel-file {
+	margin: 8px 0 0;
+	font-size: 12px;
+	color: #50575e;
+	word-break: break-all;
+}
+
+.scfx-panel-progress {
+	height: 6px;
+	margin-top: 12px;
+	background: #dcdcde;
+	border-radius: 3px;
+	overflow: hidden;
+}
+
+.scfx-panel-progress__bar {
+	height: 100%;
+	background: #2271b1;
+	border-radius: 3px;
+	transition: width 0.15s ease;
+}
+
+.scfx-panel-phase {
+	margin: 8px 0 0;
+	font-size: 12px;
+	color: #50575e;
+}
+
+.scfx-panel-error {
+	margin: 8px 0 0;
+	font-size: 12px;
+	color: #b32d2e;
+}

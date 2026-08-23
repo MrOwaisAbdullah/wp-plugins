@@ -1,0 +1,291 @@
+/**
+ * ScrollFX Studio — hero styles.
+ *
+ * Layout model: a tall pin wrapper creates the scroll distance; the sticky
+ * child pins to the viewport while the canvas scrubs. Height and scroll
+ * length are driven by CSS custom properties set inline per instance.
+ */
+
+.scfx-hero {
+	--scfx-height: 100vh;
+	--scfx-scroll: 3;
+	position: relative;
+}
+
+/* Mobile browsers report 100vh taller than the visible viewport until the
+   toolbar collapses; small viewport units fix the first-load jump. */
+@supports (height: 1svh) {
+	.scfx-hero {
+		--scfx-height: 100svh;
+	}
+}
+
+.scfx-hero__pin {
+	position: relative;
+	height: calc(var(--scfx-scroll) * 100vh);
+}
+
+.scfx-hero__sticky {
+	position: sticky;
+	top: 0;
+	height: var(--scfx-height);
+	overflow: hidden;
+	will-change: transform;
+	transform: translateZ(0);
+}
+
+.scfx-hero__poster,
+.scfx-hero__canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	display: block;
+	object-fit: cover;
+}
+
+/* Poster paints instantly (LCP); the canvas takes over after its first draw. */
+.scfx-hero__canvas {
+	opacity: 0;
+	transition: opacity 0.2s ease;
+	will-change: contents;
+}
+
+.scfx-hero--ready .scfx-hero__canvas {
+	opacity: 1;
+}
+
+.scfx-hero--ready .scfx-hero__poster {
+	opacity: 0;
+}
+
+.scfx-hero__poster {
+	z-index: 1;
+	transition: opacity 0.2s ease;
+}
+
+.scfx-hero__canvas {
+	z-index: 2;
+}
+
+/* Static fallbacks: reduced motion, mobile no-pin mode, and no-JS. */
+.scfx-hero--static .scfx-hero__pin {
+	height: var(--scfx-height);
+}
+
+.scfx-hero--static .scfx-hero__canvas {
+	display: none;
+}
+
+@media (max-width: 767px) {
+	.scfx-hero--static-mobile .scfx-hero__pin {
+		height: var(--scfx-height);
+	}
+
+	.scfx-hero--static-mobile .scfx-hero__canvas {
+		display: none;
+	}
+}
+
+/* Text overlay. */
+.scfx-hero__overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5em;
+	padding: 1.5rem;
+	text-align: center;
+	color: var(--scfx-text-color, #fff);
+	font-family: var(--scfx-font, inherit);
+	pointer-events: none;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+/* Alignment variants (horizontal). */
+.scfx-hero__overlay--left {
+	align-items: flex-start;
+	text-align: left;
+}
+
+.scfx-hero__overlay--right {
+	align-items: flex-end;
+	text-align: right;
+}
+
+/* Vertical position variants. */
+.scfx-hero__overlay--v-top {
+	justify-content: flex-start;
+	padding-top: max(4rem, 8vh);
+}
+
+.scfx-hero__overlay--v-bottom {
+	justify-content: flex-end;
+	padding-bottom: max(4rem, 10vh);
+}
+
+.scfx-hero__overlay--shadow {
+	text-shadow:
+		0 1px 2px rgba(0, 0, 0, 0.5),
+		0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+.scfx-hero__overlay--uppercase .scfx-hero__heading {
+	text-transform: uppercase;
+}
+
+.scfx-hero__heading {
+	margin: 0;
+	font-size: var(--scfx-heading-size, clamp(1.75rem, 4vw, 3.25rem));
+	line-height: 1.05;
+	font-weight: var(--scfx-heading-weight, 700);
+	letter-spacing: var(--scfx-tracking, normal);
+	max-width: 22ch;
+}
+
+.scfx-hero__subheading {
+	margin: 0;
+	font-size: var(--scfx-sub-size, clamp(1rem, 1.6vw, 1.25rem));
+	line-height: 1.5;
+	max-width: 48ch;
+}
+
+/* CTA row: inline-flex so the parent's text-align positions it naturally.
+   The overlay is pointer-events:none; buttons re-enable interaction. */
+.scfx-hero__ctas {
+	display: inline-flex;
+	gap: 0.9em;
+	flex-wrap: wrap;
+	margin-top: 1.15em;
+}
+
+.scfx-hero__cta {
+	display: inline-block;
+	pointer-events: auto;
+	padding: 0.85em 1.9em;
+	border-radius: 0.6em;
+	font-size: clamp(0.9rem, 1.05vw, 1rem);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: 0.01em;
+	text-decoration: none;
+	border: 0;
+	cursor: pointer;
+	transition:
+		transform 0.18s cubic-bezier(0.2, 0.7, 0.3, 1),
+		box-shadow 0.18s ease,
+		background-color 0.18s ease,
+		filter 0.18s ease;
+	will-change: transform;
+}
+
+.scfx-hero__cta:focus-visible {
+	outline: 2px solid var(--d-accent, #7fb4ff);
+	outline-offset: 3px;
+}
+
+.scfx-hero__cta:hover {
+	transform: translateY(-2px);
+}
+
+.scfx-hero__cta:active {
+	transform: translateY(0);
+}
+
+/* Primary: accent fill with a soft colored elevation shadow. */
+.scfx-hero__cta--primary {
+	background: var(--scfx-accent, #ffffff);
+	color: var(--scfx-accent-contrast, #111111);
+	box-shadow:
+		0 14px 34px -14px color-mix(in srgb, var(--scfx-accent, #ffffff) 65%, transparent),
+		0 4px 12px -4px rgba(0, 0, 0, 0.35),
+		inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.scfx-hero__cta--primary:hover {
+	box-shadow:
+		0 20px 44px -16px color-mix(in srgb, var(--scfx-accent, #ffffff) 72%, transparent),
+		0 6px 16px -4px rgba(0, 0, 0, 0.4),
+		inset 0 1px 0 rgba(255, 255, 255, 0.28);
+	filter: brightness(1.04);
+}
+
+/* Pill: primary colors, full round shape, slightly wider stance. */
+.scfx-hero__cta--pill {
+	border-radius: 999px;
+	padding-inline: 2.2em;
+}
+
+/* Ghost: frosted glass outline that fills on hover. */
+.scfx-hero__cta--ghost {
+	background: color-mix(in srgb, #ffffff 10%, transparent);
+	color: inherit;
+	border: 1px solid color-mix(in srgb, #ffffff 55%, transparent);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.scfx-hero__cta--ghost:hover {
+	background: color-mix(in srgb, #ffffff 22%, transparent);
+	border-color: color-mix(in srgb, #ffffff 80%, transparent);
+}
+
+/* Scrim: readability gradient between canvas and overlay. */
+.scfx-hero__scrim {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	pointer-events: none;
+	background:
+		linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 32%),
+		linear-gradient(0deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 45%);
+}
+
+/* Kicker (eyebrow) line above the heading. */
+.scfx-hero__kicker {
+	margin: 0 0 0.6em;
+	font-size: clamp(0.72rem, 1vw, 0.85rem);
+	font-weight: 600;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	opacity: 0.85;
+}
+
+/* Two-tone heading: the segment after "|" uses the accent color. */
+.scfx-accent-text,
+.scfx-w--alt {
+	color: var(--scfx-accent, currentColor);
+}
+
+/*
+ * Scroll text animations. The engine drives per-element styles from scroll
+ * progress every frame; these rules only define the split-word structure and
+ * the pre-JS/no-anim fallbacks (text stays fully visible without JS).
+ */
+.scfx-w {
+	display: inline-block;
+	position: relative;
+	will-change: transform, opacity;
+}
+
+.scfx-w__block {
+	position: absolute;
+	inset: -0.06em -0.12em;
+	background: var(--scfx-accent, #ffffff);
+	border-radius: 0.04em;
+	pointer-events: none;
+	z-index: 1;
+}
+
+/* Static mode / reduced motion / no JS: everything fully visible. */
+.scfx-hero--static .scfx-w,
+.scfx-hero--static .scfx-w__block {
+	opacity: 1 !important;
+	transform: none !important;
+	filter: none !important;
+}

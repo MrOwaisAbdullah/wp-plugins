@@ -1,0 +1,262 @@
+/**
+ * ScrollFX Studio — Video Prompts library styles.
+ * Self-contained dark card UI; scoped under .scfx-prompts-wrap so it
+ * cannot leak into other admin screens.
+ */
+
+.scfx-prompts-wrap {
+	--scfxp-bg: #14161b;
+	--scfxp-card: #1c1f26;
+	--scfxp-line: #2a2e38;
+	--scfxp-text: #e8eaf0;
+	--scfxp-muted: #9aa1ad;
+	--scfxp-accent: #7fb4ff;
+	--scfxp-radius: 12px;
+	max-width: 1200px;
+}
+
+.scfx-prompts-title {
+	font-size: 24px;
+	font-weight: 700;
+	color: #1d2327;
+	margin: 16px 0 4px;
+}
+
+/* Dark canvas so the card UI reads as one cohesive app surface. */
+.scfx-prompts-guide {
+	background: var(--scfxp-bg);
+	border: 1px solid var(--scfxp-line);
+	border-left: 3px solid var(--scfxp-accent);
+	border-radius: var(--scfxp-radius);
+	padding: 14px 18px;
+	margin: 16px 0 0;
+	color: #c3cad4;
+	font-size: 13.5px;
+	max-width: 860px;
+}
+
+.scfx-prompts-guide strong {
+	color: var(--scfxp-text);
+}
+
+.scfx-prompts-guide ol {
+	margin: 6px 0 0;
+	padding-left: 20px;
+}
+
+.scfx-prompts-guide li {
+	margin: 3px 0;
+}
+
+.scfx-prompts-guide a {
+	color: var(--scfxp-accent);
+	text-decoration: none;
+}
+
+.scfx-prompts-app {
+	background: var(--scfxp-bg);
+	border: 1px solid var(--scfxp-line);
+	border-radius: 16px;
+	padding: 22px;
+	margin-top: 18px;
+}
+
+.scfx-prompts-sub {
+	color: #50575e;
+	max-width: 640px;
+	margin-top: 0;
+}
+
+.scfxp-toolbar {
+	display: flex;
+	gap: 12px;
+	flex-wrap: wrap;
+	align-items: center;
+	margin-bottom: 18px;
+}
+
+.scfxp-search {
+	position: relative;
+	flex: 1 1 280px;
+	max-width: 420px;
+}
+
+.scfxp-search input {
+	width: 100%;
+	padding: 10px 14px 10px 38px;
+	background: var(--scfxp-card);
+	border: 1px solid var(--scfxp-line);
+	border-radius: var(--scfxp-radius);
+	color: var(--scfxp-text);
+	font-size: 14px;
+	box-shadow: none;
+}
+
+.scfxp-search input:focus {
+	border-color: var(--scfxp-accent);
+	outline: none;
+	box-shadow: 0 0 0 2px rgba(127, 180, 255, 0.25);
+}
+
+.scfxp-search::before {
+	content: "⌕";
+	position: absolute;
+	left: 13px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--scfxp-muted);
+	font-size: 17px;
+	pointer-events: none;
+}
+
+.scfxp-chips {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.scfxp-chip {
+	padding: 7px 14px;
+	background: var(--scfxp-card);
+	border: 1px solid var(--scfxp-line);
+	border-radius: 999px;
+	color: var(--scfxp-muted);
+	font-size: 13px;
+	cursor: pointer;
+	transition: all 0.15s ease;
+	user-select: none;
+}
+
+.scfxp-chip:hover {
+	border-color: var(--scfxp-accent);
+	color: var(--scfxp-text);
+}
+
+.scfxp-chip.is-active {
+	background: var(--scfxp-accent);
+	border-color: var(--scfxp-accent);
+	color: #10131a;
+	font-weight: 600;
+}
+
+.scfxp-count {
+	color: var(--scfxp-muted);
+	font-size: 13px;
+	margin-left: auto;
+}
+
+.scfxp-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+	gap: 14px;
+}
+
+.scfxp-card {
+	background: var(--scfxp-card);
+	border: 1px solid var(--scfxp-line);
+	border-radius: var(--scfxp-radius);
+	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.scfxp-card:hover {
+	border-color: #3d4350;
+	transform: translateY(-2px);
+}
+
+.scfxp-card-head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.scfxp-industry {
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--scfxp-accent);
+	background: rgba(127, 180, 255, 0.1);
+	border-radius: 999px;
+	padding: 3px 10px;
+}
+
+.scfxp-title {
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--scfxp-text);
+	margin: 0;
+	flex: 1;
+}
+
+.scfxp-text {
+	margin: 0;
+	color: var(--scfxp-muted);
+	font-size: 13.5px;
+	line-height: 1.55;
+	flex: 1;
+}
+
+.scfxp-frame-block {
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid var(--scfxp-line);
+	border-radius: 6px;
+	padding: 10px 14px;
+	margin-top: 10px;
+}
+
+.scfxp-frame-block--accent {
+	border-left: 3px solid var(--scfxp-accent);
+	background: rgba(44, 119, 181, 0.08);
+}
+
+.scfxp-frame-label {
+	display: block;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--scfxp-muted);
+	margin-bottom: 4px;
+}
+
+.scfxp-copy--sm {
+	font-size: 11px;
+	padding: 4px 12px;
+	margin-top: 6px;
+}
+
+.scfxp-copy {
+	align-self: flex-start;
+	padding: 8px 18px;
+	background: transparent;
+	border: 1px solid var(--scfxp-accent);
+	border-radius: 8px;
+	color: var(--scfxp-accent);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.scfxp-copy:hover {
+	background: var(--scfxp-accent);
+	color: #10131a;
+}
+
+.scfxp-copy.is-copied {
+	background: #58d68d;
+	border-color: #58d68d;
+	color: #10131a;
+}
+
+.scfxp-empty {
+	grid-column: 1 / -1;
+	text-align: center;
+	color: var(--scfxp-muted);
+	padding: 60px 0;
+	font-size: 15px;
+}

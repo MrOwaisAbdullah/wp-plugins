@@ -3,6 +3,7 @@ local-sites/
 node_modules/
 .env
 dist/
+plugins/Plugin_references/
 
 # Claude Code dev tooling — internal instructions/skills, not part of the
 # public plugin repo. CLAUDE.md also carries local-only wp-admin test
@@ -10,3 +11,4 @@ dist/
 # isn't reachable outside this machine.
 .claude/
 CLAUDE.md
+.zcode

@@ -1,0 +1,673 @@
+/**
+ * ScrollFX Studio — dashboard design system.
+ *
+ * Dark, self-contained app surface. On this screen only, WP chrome is hidden
+ * (.scfx-app-screen) and the app provides its own sidebar + top bar.
+ */
+
+.scfxd {
+	--d-bg: #101218;
+	--d-panel: #171a21;
+	--d-card: #1c2029;
+	--d-line: #262b36;
+	--d-text: #e9ecf2;
+	--d-muted: #99a1af;
+	--d-accent: #7fb4ff;
+	--d-accent-ink: #0e1420;
+	--d-green: #58d68d;
+	--d-radius: 14px;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	color: var(--d-text);
+	margin: 16px 24px 28px;
+}
+
+/* App canvas sits inside the normal wp-admin content area (WP sidebar and
+   admin bar stay visible), matching the Video Prompts page pattern. */
+.scfxd-app {
+	display: flex;
+	align-items: stretch;
+	min-height: calc(100vh - 130px);
+	background: var(--d-bg);
+	border: 1px solid var(--d-line);
+	border-radius: 16px;
+	overflow: hidden;
+}
+
+/* Sidebar. */
+.scfxd-side {
+	width: 236px;
+	flex-shrink: 0;
+	border-right: 1px solid var(--d-line);
+	padding: 26px 18px 22px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	background: var(--d-panel);
+}
+
+.scfxd-logo {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 15px;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	padding: 4px 10px 22px;
+	color: var(--d-text);
+	text-decoration: none;
+}
+
+.scfxd-logo span.scfxd-logo-mark {
+	width: 26px;
+	height: 26px;
+	border-radius: 8px;
+	background: linear-gradient(135deg, #7fb4ff, #a97fff);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 13px;
+	color: #0e1420;
+	font-weight: 800;
+}
+
+.scfxd-nav-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 12px;
+	border-radius: 10px;
+	color: var(--d-muted);
+	font-size: 13.5px;
+	font-weight: 500;
+	cursor: pointer;
+	border: none;
+	background: transparent;
+	text-align: left;
+	width: 100%;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+
+.scfxd-nav-item:hover {
+	color: var(--d-text);
+	background: rgba(255, 255, 255, 0.04);
+}
+
+.scfxd-nav-item.is-active {
+	background: rgba(127, 180, 255, 0.12);
+	color: var(--d-accent);
+}
+
+.scfxd-nav-item .scfxd-nav-ico {
+	font-size: 15px;
+	width: 20px;
+	text-align: center;
+}
+
+.scfxd-spacer {
+	flex: 1;
+	min-height: 40px;
+}
+
+.scfxd-exit {
+	font-size: 12.5px;
+	color: var(--d-muted);
+	text-decoration: none;
+	padding: 9px 12px;
+	border-radius: 10px;
+	border: 1px solid var(--d-line);
+	text-align: center;
+	transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.scfxd-exit:hover {
+	color: var(--d-text);
+	border-color: var(--d-muted);
+}
+
+/* Main column. */
+.scfxd-main {
+	flex: 1;
+	padding: 36px 44px 64px;
+	max-width: 1240px;
+}
+
+.scfxd-h1 {
+	font-size: 23px;
+	font-weight: 700;
+	margin: 0 0 6px;
+	color: var(--d-text);
+}
+
+.scfxd-sub {
+	color: var(--d-muted);
+	font-size: 13.5px;
+	margin: 0 0 30px;
+}
+
+/* Cards grid. */
+.scfxd-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 18px;
+}
+
+.scfxd-card {
+	background: var(--d-card);
+	border: 1px solid var(--d-line);
+	border-radius: var(--d-radius);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.scfxd-card:hover {
+	border-color: #394050;
+	transform: translateY(-2px);
+}
+
+.scfxd-thumb {
+	position: relative;
+	aspect-ratio: 16 / 9;
+	background: #12151c;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #3a4150;
+	font-size: 26px;
+}
+
+.scfxd-thumb img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.scfxd-badge {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	font-size: 11px;
+	font-weight: 600;
+	padding: 3px 9px;
+	border-radius: 999px;
+	background: rgba(0, 0, 0, 0.55);
+	backdrop-filter: blur(4px);
+	color: var(--d-text);
+}
+
+.scfxd-badge.is-draft {
+	color: #ffd47f;
+}
+
+.scfxd-badge.is-over {
+	color: #ff8f7f;
+}
+
+.scfxd-body {
+	padding: 14px 16px 16px;
+}
+
+.scfxd-title {
+	font-size: 14.5px;
+	font-weight: 600;
+	margin: 0 0 6px;
+	color: var(--d-text);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.scfxd-meta {
+	font-size: 12.5px;
+	color: var(--d-muted);
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+/* Template card action. */
+.scfxd-body {
+	flex: 1;
+	padding: 14px 16px;
+}
+
+.scfx-cta-copy {
+	display: flex;
+	margin: 6px 16px 16px;
+	justify-content: center;
+	border-radius: 9px;
+}
+
+.scfx-cta-copy.is-copied,
+.scfx-cta-copy:not(:disabled):active {
+	color: var(--d-green);
+	border-color: var(--d-green);
+}
+
+/* Buttons. */
+.scfxd-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 18px;
+	border-radius: 10px;
+	border: none;
+	font-size: 13.5px;
+	font-weight: 600;
+	cursor: pointer;
+	text-decoration: none;
+	transition: filter 0.15s ease, background 0.15s ease;
+}
+
+.scfxd-btn--primary {
+	background: var(--d-accent);
+	color: var(--d-accent-ink);
+}
+
+.scfxd-btn--primary:hover {
+	filter: brightness(1.08);
+}
+
+.scfxd-btn--ghost {
+	background: transparent;
+	border: 1px solid var(--d-line);
+	color: var(--d-muted);
+}
+
+.scfxd-btn--ghost:hover {
+	color: var(--d-text);
+	border-color: var(--d-muted);
+}
+
+.scfxd-actions {
+	display: flex;
+	gap: 10px;
+	margin-top: 18px;
+}
+
+/* Form controls. */
+.scfxd-field-label {
+	display: block;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: var(--d-muted);
+	margin: 16px 0 6px;
+	letter-spacing: 0.02em;
+}
+
+.scfxd-input {
+	width: 100%;
+	padding: 11px 13px;
+	background: var(--d-card);
+	border: 1px solid var(--d-line);
+	border-radius: 10px;
+	color: var(--d-text);
+	font-size: 14px;
+}
+
+.scfxd-input:focus {
+	outline: none;
+	border-color: var(--d-accent);
+	box-shadow: 0 0 0 2px rgba(127, 180, 255, 0.22);
+}
+
+/* wp-admin core styles beat single-class selectors; re-assert with higher
+   specificity so fields stay dark, and tell native widgets we're dark. */
+.scfxd {
+	color-scheme: dark;
+}
+
+.scfxd-app input.scfxd-input,
+.scfxd-app select.scfxd-input,
+.scfxd-app textarea.scfxd-input {
+	background: var(--d-card);
+	color: var(--d-text);
+	border: 1px solid var(--d-line);
+	box-shadow: none;
+}
+
+.scfxd-app select.scfxd-input option {
+	background: var(--d-card);
+	color: var(--d-text);
+}
+
+input[type='range'].scfxd-input,
+input[type='range'] {
+	accent-color: var(--d-accent);
+	padding: 0;
+}
+
+select.scfxd-input {
+	appearance: none;
+}
+
+.scfxd-row3 {
+	display: grid;
+	grid-template-columns: 1fr 130px 1fr;
+	gap: 14px;
+	align-items: end;
+}
+
+/* Progress bar. */
+.scfxd-progress {
+	height: 8px;
+	background: var(--d-card);
+	border: 1px solid var(--d-line);
+	border-radius: 999px;
+	overflow: hidden;
+}
+
+.scfxd-progress__bar {
+	height: 100%;
+	background: linear-gradient(90deg, var(--d-accent), #a97fff);
+	border-radius: 999px;
+	transition: width 0.25s ease;
+}
+
+/* At-a-glance stats strip (Library). */
+.scfxd-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 14px;
+	margin: 0 0 26px;
+}
+
+.scfxd-stat {
+	background: var(--d-panel);
+	border: 1px solid var(--d-line);
+	border-radius: var(--d-radius);
+	padding: 16px 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.scfxd-stat-num {
+	font-size: 22px;
+	font-weight: 700;
+	color: var(--d-text);
+	line-height: 1.1;
+}
+
+.scfxd-stat-label {
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--d-muted);
+}
+
+.scfxd-stat.is-warn .scfxd-stat-num {
+	color: #ffd47f;
+}
+
+.scfxd-stat.is-over .scfxd-stat-num {
+	color: #ff8f7f;
+}
+
+.scfxd-stat.is-warn,
+.scfxd-stat.is-over {
+	border-color: rgba(255, 143, 127, 0.35);
+}
+
+/* Edit sequence view. */
+.scfxd-edit-grid {
+	display: grid;
+	grid-template-columns: 1fr 320px;
+	gap: 28px;
+	align-items: start;
+}
+
+.scfxd-edit-form {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.scfxd-field {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+
+.scfxd-label {
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--d-muted);
+}
+
+.scfxd-readonly {
+	font-size: 14px;
+	color: var(--d-text);
+}
+
+.scfxd-code {
+	display: block;
+	background: var(--d-bg);
+	border: 1px solid var(--d-line);
+	border-radius: var(--d-radius-sm);
+	padding: 8px 12px;
+	font-size: 13px;
+	font-family: 'SFMono-Regular', Consolas, monospace;
+	color: var(--d-accent);
+	word-break: break-all;
+}
+
+.scfxd-notice {
+	background: var(--d-panel);
+	border: 1px solid var(--d-line);
+	border-radius: var(--d-radius);
+	padding: 10px 14px;
+	font-size: 13px;
+	color: var(--d-muted);
+}
+
+.scfxd-notice.is-error {
+	border-color: rgba(255, 143, 127, 0.4);
+	color: #ff8f7f;
+}
+
+.scfxd-link {
+	color: var(--d-accent);
+	text-decoration: none;
+}
+
+.scfxd-link:hover {
+	text-decoration: underline;
+}
+
+.scfxd-edit-preview {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.scfxd-edit-poster {
+	width: 100%;
+	border-radius: var(--d-radius);
+	border: 1px solid var(--d-line);
+	display: block;
+}
+
+.scfxd-edit-meta {
+	background: var(--d-panel);
+	border: 1px solid var(--d-line);
+	border-radius: var(--d-radius);
+	padding: 14px 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.scfxd-meta-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 13px;
+}
+
+.scfxd-meta-label {
+	color: var(--d-muted);
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	font-size: 11px;
+}
+
+.scfxd-meta-value {
+	color: var(--d-text);
+	font-weight: 500;
+}
+
+.scfxd-btn--primary {
+	background: var(--d-accent);
+	color: #0a0f1a;
+	border: none;
+	border-radius: var(--d-radius);
+	padding: 10px 20px;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	align-self: flex-start;
+	transition: background 0.15s;
+}
+
+.scfxd-btn--primary:hover {
+	background: #8dbfff;
+}
+
+.scfxd-btn--primary:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+/* Sequence card action row. */
+.scfxd-card-actions {
+	display: flex;
+	gap: 8px;
+	padding: 10px 16px 16px;
+	border-top: 1px solid var(--d-line);
+	background: rgba(255, 255, 255, 0.02);
+}
+
+.scfxd-card-actions .scfxd-btn {
+	padding: 7px 12px;
+	font-size: 12.5px;
+	flex: 1;
+	justify-content: center;
+}
+
+.scfxd-btn--danger {
+	background: transparent;
+	color: #ff8f7f;
+	border: 1px solid rgba(255, 143, 127, 0.45);
+}
+
+.scfxd-btn--danger:hover {
+	background: rgba(255, 143, 127, 0.12);
+	border-color: #ff8f7f;
+	color: #ffb3a9;
+}
+
+/* Settings panels. */
+.scfxd-panel {
+	background: var(--d-panel);
+	border: 1px solid var(--d-line);
+	border-radius: var(--d-radius);
+	padding: 18px 20px 20px;
+	margin-bottom: 16px;
+}
+
+/* Guide / on-page how-to. */
+.scfxd-guide {
+	background: var(--d-panel);
+	border: 1px solid var(--d-line);
+	border-left: 3px solid var(--d-accent);
+	border-radius: var(--d-radius);
+	padding: 14px 18px;
+	font-size: 13.5px;
+	color: var(--d-muted);
+	line-height: 1.6;
+	margin-bottom: 24px;
+}
+
+.scfxd-guide strong {
+	color: var(--d-text);
+}
+
+.scfxd-guide code {
+	background: rgba(255, 255, 255, 0.07);
+	border-radius: 5px;
+	padding: 1px 7px;
+	font-size: 12.5px;
+}
+
+/* Guide view steps. */
+.scfxd-step {
+	display: flex;
+	gap: 14px;
+	padding: 12px 0;
+	border-bottom: 1px solid var(--d-line);
+}
+
+.scfxd-step:last-child {
+	border-bottom: none;
+}
+
+.scfxd-step p {
+	margin: 4px 0 0;
+	color: var(--d-muted);
+	line-height: 1.6;
+}
+
+.scfxd-step a {
+	color: var(--d-accent);
+	text-decoration: none;
+}
+
+.scfxd-step-num {
+	flex-shrink: 0;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background: rgba(127, 180, 255, 0.15);
+	color: var(--d-accent);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 13px;
+	font-weight: 700;
+}
+
+/* Empty state. */
+.scfxd-empty {
+	border: 1px dashed var(--d-line);
+	border-radius: var(--d-radius);
+	padding: 70px 20px;
+	text-align: center;
+	color: var(--d-muted);
+}
+
+/* Template gallery. */
+.scfxd-tpl-preview {
+	aspect-ratio: 16 / 9;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 18px;
+	overflow: hidden;
+}
+
+.scfxd-tpl-heading {
+	margin: 0;
+	text-align: center;
+	line-height: 1.05;
+	max-width: 90%;
+	word-break: break-word;
+}
